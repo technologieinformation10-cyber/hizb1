@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><title>تقطيع الحزب الأول — البقرة</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div><small>سورة البقرة</small><h1>تدريب التقطيع — الحزب الأول</h1></div><b id="progress"></b></header>
+<main>
+<section class="card"><h2>اختاري نوع التدريب</h2>
+<div class="tabs"><button class="tab active" data-mode="all">الكل</button><button class="tab" data-mode="quarters">الأرباع</button><button class="tab" data-mode="athman">الأثمان</button></div>
+<div id="choices"></div></section>
+
+<section class="card" id="quiz">
+<div class="badges"><span id="scope"></span><span id="type"></span></div>
+<h2 id="prompt"></h2>
+<div class="hint">بعد سماع السؤال، سجلي إكمالك من الذاكرة. لا يظهر النص الصحيح إلا بعد إنهاء التسجيل.</div>
+<div class="timer" id="timer">00:00 / 01:00</div>
+<div class="controls"><button id="record">🎙️ تسجيل</button><button id="stop" disabled>⏹ إيقاف</button></div>
+<div id="studentBox" class="hidden"><h3>تسجيلك</h3><audio id="student" controls></audio></div>
+<div id="answer" class="hidden"><h3>الموضع الصحيح</h3><div id="answerMeta"></div><div id="quranText"></div></div>
+<button id="next" class="next" disabled>التالي ←</button>
+</section>
+</main>
+<footer>التقسيم مبني على الملف المرفوع. النص القرآني الصحيح يُجلب من واجهة Quran Foundation بصيغة Uthmani، التي تدعم جلب الآيات حسب السورة/الحزب/الربع/الموضع. <a href="https://api-docs.quran.com/" target="_blank" rel="noopener">المصدر التقني</a></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
