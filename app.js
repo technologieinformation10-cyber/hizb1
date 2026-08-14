@@ -1,7 +1,8 @@
-let mode='all', index=0, recorder=null, chunks=[], stream=null, timerId=null, seconds=0, currentBlob=null;
+let mode='all', index=0, recorder=null, chunks=[], stream=null, timerId=null, seconds=0, currentBlob=null, maxSeconds=120;
 const $=id=>document.getElementById(id);
 let verses={};
 
+function limitFor(x){ return x.scope==='quarter' ? 180 : 120; } // 3 min per quarter, 2 min per thumn — enough time to actually finish reciting before auto-stop
 function list(){
  if(mode==='quarters') return DATA.questions.filter(x=>x.scope==='quarter');
  if(mode==='athman') return DATA.questions.filter(x=>x.scope==='thumn'||x.scope==='segment');
@@ -19,7 +20,7 @@ function renderChoices(){
  });
 }
 function reset(){
- if(timerId)clearInterval(timerId);timerId=null;seconds=0;$('timer').textContent='00:00 / 01:00';
+ if(timerId)clearInterval(timerId);timerId=null;seconds=0;$('timer').textContent='00:00 / '+fmt(maxSeconds);
  if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;recorder=null;chunks=[];currentBlob=null;
  $('record').disabled=false;$('stop').disabled=true;$('next').disabled=true;$('studentBox').classList.add('hidden');$('answer').classList.add('hidden');$('student').removeAttribute('src');
 }
@@ -38,7 +39,9 @@ function showAnswer(x){
  for(let n=x.start;n<=x.end;n++){const d=document.createElement('div');d.className='ayah';d.innerHTML=`<b>${n}</b>${verseText(2,n)}`;box.appendChild(d)}
 }
 function render(){
- const arr=list(),x=arr[index];reset();
+ const arr=list(),x=arr[index];
+ maxSeconds=limitFor(x);
+ reset();
  $('progress').textContent=`${index+1} / ${arr.length}`;
  $('scope').textContent=x.scope==='quarter'?`الربع ${x.scopeId}`:`الثمن ${x.scopeId}`;
  $('type').textContent=x.type;$('prompt').textContent=x.prompt;
@@ -71,7 +74,7 @@ async function start(){
   recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   recorder.onstop=()=>{currentBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});$('student').src=URL.createObjectURL(currentBlob);$('studentBox').classList.remove('hidden');showAnswer(list()[index]);$('next').disabled=false};
   recorder.start();seconds=0;$('record').disabled=true;$('stop').disabled=false;
-  timerId=setInterval(()=>{seconds++;$('timer').textContent=fmt(seconds)+' / 01:00';if(seconds>=60)stop()},1000);
+  timerId=setInterval(()=>{seconds++;$('timer').textContent=fmt(seconds)+' / '+fmt(maxSeconds);if(seconds>=maxSeconds)stop()},1000);
  }catch(e){alert('فعّلي إذن الميكروفون للمتصفح ثم حاولي مرة أخرى.')}
 }
 function stop(){
