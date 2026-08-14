@@ -23,12 +23,19 @@ function reset(){
  if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;recorder=null;chunks=[];currentBlob=null;
  $('record').disabled=false;$('stop').disabled=true;$('next').disabled=true;$('studentBox').classList.add('hidden');$('answer').classList.add('hidden');$('student').removeAttribute('src');
 }
-function verseText(n){return verses[n]||'جاري تحميل نص الآية…'}
+function verseText(surah,n){return verses[`${surah}:${n}`]||'جاري تحميل نص الآية…'}
 function showAnswer(x){
  $('answer').classList.remove('hidden');
- $('answerMeta').textContent=`الموضع الصحيح: الآيات ${x.start} إلى ${x.end}`;
  const box=$('quranText');box.innerHTML='';
- for(let n=x.start;n<=x.end;n++){const d=document.createElement('div');d.className='ayah';d.innerHTML=`<b>${n}</b>${verseText(n)}`;box.appendChild(d)}
+ let meta='الموضع الصحيح: ';
+ if(x.prefix){
+  meta+=`سورة ${x.prefix.surahName} كاملةً، ثم البقرة ${x.start} إلى ${x.end}`;
+  for(let n=x.prefix.start;n<=x.prefix.end;n++){const d=document.createElement('div');d.className='ayah';d.innerHTML=`<b>${n}</b>${verseText(x.prefix.surah,n)}`;box.appendChild(d)}
+ } else {
+  meta+=`الآيات ${x.start} إلى ${x.end}`;
+ }
+ $('answerMeta').textContent=meta;
+ for(let n=x.start;n<=x.end;n++){const d=document.createElement('div');d.className='ayah';d.innerHTML=`<b>${n}</b>${verseText(2,n)}`;box.appendChild(d)}
 }
 function render(){
  const arr=list(),x=arr[index];reset();
@@ -46,9 +53,15 @@ function render(){
 async function loadQuran(){
  try{
   const r=await fetch('https://api.quran.com/api/v4/verses/by_chapter/2?fields=text_uthmani&per_page=100');
-  const j=await r.json();(j.verses||[]).forEach(v=>verses[v.verse_number||Number(v.verse_key.split(':')[1])]=v.text_uthmani);
+  const j=await r.json();(j.verses||[]).forEach(v=>verses[`2:${v.verse_number||Number(v.verse_key.split(':')[1])}`]=v.text_uthmani);
  }catch(e){
   // If offline, the interface still works; the correct text can be loaded when connection is restored.
+ }
+ try{
+  const r=await fetch('https://api.quran.com/api/v4/verses/by_chapter/1?fields=text_uthmani&per_page=10');
+  const j=await r.json();(j.verses||[]).forEach(v=>verses[`1:${v.verse_number||Number(v.verse_key.split(':')[1])}`]=v.text_uthmani);
+ }catch(e){
+  // Same graceful fallback for Al-Fatiha.
  }
 }
 async function start(){
