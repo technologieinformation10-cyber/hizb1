@@ -15,7 +15,8 @@
 <section class="card" id="quiz">
 <div class="badges"><span id="scope"></span><span id="type"></span></div>
 <h2 id="prompt"></h2>
-<div class="hint">بعد سماع السؤال، سجلي إكمالك من الذاكرة. لا يظهر النص الصحيح إلا بعد إنهاء التسجيل.</div>
+<div id="cueBox" class="cueBox hidden"><div class="cueLabel" id="cueLabel"></div><div id="cueText" class="cueText"></div></div>
+<div class="hint">اقرئي المطلوب أعلاه، ثم سجّلي إكمالك من الذاكرة. لا يظهر النص الصحيح إلا بعد إنهاء التسجيل.</div>
 <div class="timer" id="timer">00:00 / 01:00</div>
 <div class="controls"><button id="record">🎙️ تسجيل</button><button id="stop" disabled>⏹ إيقاف</button></div>
 <div id="studentBox" class="hidden"><h3>تسجيلك</h3><audio id="student" controls></audio></div>

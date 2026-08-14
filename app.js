@@ -14,7 +14,7 @@ function renderChoices(){
  items.forEach(x=>{
   const b=document.createElement('button'); b.className='choice';
   b.textContent=x.name || `الثمن ${x.id}`;
-  b.onclick=()=>{const first=list().findIndex(q=>q.scope===(x.start!==undefined && x.end!==undefined && 'quarter' in x?'quarter':'thumn')&&q.scopeId===x.id); if(first>=0){index=first;render()}};
+  b.onclick=()=>{const first=list().findIndex(q=>q.scope===('qname' in x?'thumn':'quarter')&&q.scopeId===x.id); if(first>=0){index=first;render()}};
   c.appendChild(b)
  });
 }
@@ -35,6 +35,13 @@ function render(){
  $('progress').textContent=`${index+1} / ${arr.length}`;
  $('scope').textContent=x.scope==='quarter'?`الربع ${x.scopeId}`:`الثمن ${x.scopeId}`;
  $('type').textContent=x.type;$('prompt').textContent=x.prompt;
+ if(x.cue){
+  $('cueLabel').textContent=`أول الموضع (الآية ${x.cueVerse}):`;
+  $('cueText').innerHTML=`${x.cue} <span class="dots">…</span>`;
+  $('cueBox').classList.remove('hidden');
+ } else {
+  $('cueBox').classList.add('hidden');
+ }
 }
 async function loadQuran(){
  try{
